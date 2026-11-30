@@ -1520,3 +1520,17 @@ Details are in design §9h; Codex's review is at board 2425–2427 (`notes/astra
   serially, censored at walltime and resumed, so W1's tail needs several more 48 h cycles.
 - Tail topups d: W1 `884120[]` 4 × 8 (collector 884121); W2 `884122[]` 100 × 8 (collector 884123; CAP_CPUS=940 to
   size to the tail); live 937 CPUs. Receipt `p3/r3_status_20261125.txt`.
+
+### W2_d / W1_d collections, stale subjobs and topups e (30 November 2026)
+
+- W2_d (884123): ok, 6,672 COMPLETE, 79 CAPPED, 0 FAILED, 166 incomplete, 0 errors; 48,729 executions, 1,707 dead,
+  171 open (held by stale subjobs). Archive 7d2fb4ac (1.18 GB), summary 7fdebd4d; verified on deep: 6,672 libraries
+  match their SHAs with 2,000 records, embedded summary identical. All 166 incomplete have started; 32 hold ≥1,500 hits.
+- W1_d (884121): 5 COMPLETE, 1 CAPPED, 12 incomplete, 0 errors (summary 71fb2bb3). s00208, s00835 and s02077 jumped to
+  2,000 hits when their hole ranges completed, confirming the serial-hole explanation (25 Nov).
+- Eleven stale subjobs (878694[5]; 881772[87–89,150–152,482,572,672,673]) were R 238–450 h after start with frozen
+  walltime, holding 171 W2 claims and collectors 878728/881773. A script deleted each only after `ps` on its node
+  (ssh rc 0) showed no process naming the job; all are now F.
+- Topups e: W1 `886930[]` 4 × 8 (886931), W2 `886933[]` 30 × 8 (886934); live 278 CPUs.
+- Dead endings to reclassify at the final collection (1,707 vs 1,167 classified on 19 Nov).
+  Receipt `p3/r3_tail_20261130.txt` (scrubbed).

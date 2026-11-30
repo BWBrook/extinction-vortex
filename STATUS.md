@@ -1546,8 +1546,12 @@ board 1755; exposure E56).
      6,649 COMPLETE + 78 CAPPED markers. W1_c: 2 more COMPLETE, 15 incomplete
      (serial hole ranges). Tail topups d: W1 `884120[]` 4 × 8 (884121), W2
      `884122[]` 100 × 8 (884123); live 937 CPUs.
-   - **Next:** collect 878728, 881773, 884121, 884123; further W1 cycles for the
-     hole ranges; final collection; run2/run3 shared-batch comparison (PBS job).
+   - **30 Nov:** W2_d: 6,672 COMPLETE, 79 CAPPED, 166 incomplete, 0 errors
+     (archive 7d2fb4ac verified on deep). W1_d: 5 COMPLETE, 12 incomplete.
+     Eleven stale subjobs deleted after per-node `ps` showed no processes.
+     Topups e: W1 `886930[]` 4 × 8 (886931), W2 `886933[]` 30 × 8 (886934).
+   - **Next:** collect 878728, 881773, 886931, 886934; more W1 cycles; final
+     collection; reclassify dead endings; run2/run3 comparison (PBS job).
 1a. **(Done by item 1) Round-3 package cleared; Claude next for dispatch** (board 2875; E78).
    - [Final review](notes/astra_r3_final_closure_20261104.md): runner `92674ee8`,
      stage `9b2786d6`, settings `fa772829`; 43 native fixtures and nine independent
