@@ -1,0 +1,84 @@
+# Round-3 tail, 2 Dec 2026: W2_b/W2_c (30 Nov), W2_e and W1_e collections; final topups f
+## probe
+== now Wed Dec  2 14:44:03 AEDT 2026
+-- 878728:  job_state = F  Mail_Points = ae  Mail_Users = barry.brook@utas.edu.au  mtime = Mon Nov 30 14:57:36 2026  stime = Mon Nov 30 12:15:51 2026  comment = Job run at Mon Nov 30 at 12:15 on (<node>:ncpus=1:mem=16777216kb) a  Exit_status = 0 
+-- 881773:  job_state = F  Mail_Points = ae  Mail_Users = barry.brook@utas.edu.au  mtime = Mon Nov 30 14:57:24 2026  stime = Mon Nov 30 12:15:52 2026  comment = Job run at Mon Nov 30 at 12:15 on (<node>:ncpus=1:mem=16777216kb) a  Exit_status = 0 
+-- 886931:  job_state = F  Mail_Points = ae  Mail_Users = barry.brook@utas.edu.au  mtime = Wed Dec 2 11:50:26 2026  stime = Wed Dec 2 11:48:24 2026  comment = Job run at Wed Dec 02 at 11:48 on (<node>:ncpus=1:mem=16777216kb) a  Exit_status = 0 
+-- 886934:  job_state = F  Mail_Points = ae  Mail_Users = barry.brook@utas.edu.au  mtime = Wed Dec 2 14:39:34 2026  stime = Wed Dec 2 11:50:20 2026  comment = Job run at Wed Dec 02 at 11:50 on (<node>:ncpus=1:mem=16777216kb) a  Exit_status = 0 
+-- 878694[]:  job_state = F  array_state_count = Queued:0 Running:0 Exiting:0 Expired:0  
+-- 881772[]:  job_state = F  array_state_count = Queued:0 Running:0 Exiting:0 Expired:0  
+-- 886930[]:  job_state = F  array_state_count = Queued:0 Running:0 Exiting:0 Expired:0  
+-- 886933[]:  job_state = F  array_state_count = Queued:0 Running:0 Exiting:0 Expired:0  
+-- live s1b:
+live: 7 CPUs
+hints W1 8 W2 29; claims W1 0 W2 0
+terminal: 6810 COMPLETE 89 CAPPED 0 FAILED
+-rw-r--r--.    1 bwbrook hpcadmin     1626005 2026-12-02_11:50:25 W1_e.tar.gz
+-rw-r--r--.    1 bwbrook hpcadmin          78 2026-12-02_11:50:26 W1_e.tar.gz.sha256
+-rw-r--r--.    1 bwbrook hpcadmin  1183375120 2026-11-30_14:56:38 W2_b.tar.gz
+-rw-r--r--.    1 bwbrook hpcadmin          78 2026-11-30_14:57:34 W2_b.tar.gz.sha256
+-rw-r--r--.    1 bwbrook hpcadmin  1183375117 2026-11-30_14:56:38 W2_c.tar.gz
+-rw-r--r--.    1 bwbrook hpcadmin          78 2026-11-30_14:57:23 W2_c.tar.gz.sha256
+-rw-r--r--.    1 bwbrook hpcadmin  1203816155 2026-12-02_14:38:46 W2_e.tar.gz
+-rw-r--r--.    1 bwbrook hpcadmin          78 2026-12-02_14:39:34 W2_e.tar.gz.sha256
+-rw-------.    1 bwbrook hpcadmin        7662 2026-12-02_11:50:24 collect_W1_e.json
+-rw-r--r--.    1 bwbrook hpcadmin         135 2026-12-02_11:50:24 collect_W1_e.log
+-rw-------.    1 bwbrook hpcadmin     2973084 2026-11-30_14:44:13 collect_W2_b.json
+-rw-r--r--.    1 bwbrook hpcadmin         145 2026-11-30_14:44:13 collect_W2_b.log
+-rw-------.    1 bwbrook hpcadmin     2973083 2026-11-30_14:44:13 collect_W2_c.json
+-rw-r--r--.    1 bwbrook hpcadmin         145 2026-11-30_14:44:13 collect_W2_c.log
+-rw-------.    1 bwbrook hpcadmin     2982633 2026-12-02_14:25:32 collect_W2_e.json
+-rw-r--r--.    1 bwbrook hpcadmin         143 2026-12-02_14:25:32 collect_W2_e.log
+== collect_W1_e.log: collection_ok True W1 {'COMPLETE': 9, 'CAPPED': 1, 'FAILED': 0, 'incomplete': 8} useful 17119.4 discarded 1459.1 incomplete 8 errors 0
+== collect_W2_e.log: collection_ok True W2 {'COMPLETE': 6801, 'CAPPED': 88, 'FAILED': 0, 'incomplete': 28} useful 816849.4 discarded 46897.8 incomplete 28 errors 0
+== collect_W2_b.log: collection_ok True W2 {'COMPLETE': 6688, 'CAPPED': 79, 'FAILED': 0, 'incomplete': 150} useful 783232.5 discarded 77052.8 incomplete 150 errors 0
+== collect_W2_c.log: collection_ok True W2 {'COMPLETE': 6688, 'CAPPED': 79, 'FAILED': 0, 'incomplete': 150} useful 783232.5 discarded 77052.8 incomplete 150 errors 0
+PROBE_DONE
+## topups f and archive/summary digests
+topup rc=0 Wed Dec  2 14:48:00 AEDT 2026
+== 2026-12-02 14:45:00 AEDT topup f: waves W1 W2 into run3 (p3_settings_r3.json)
+== release s1b_ac127d87_a
+== release s1b_1e7b3b85_a
+live requests: 7 CPUs; 886933[] live subjobs: 0
+== 14:45:07 W1 topup f: 2 x 8 x 48 h
+{"preflight": "passed", "settings_sha256": "fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd", "runtime": {"python": "3.11.7", "numpy": "1.26.4", "scipy": "1.11.4"}, "wave": "W1", "campaign": "s1b", "array_name": "s1b_aac28a1f_a", "reservation_cpu_h": 776.0, "recorded": true, "wave_reserved": 776.0, "campaign_reserved": 923936.0, "ceilings": {"W1": 200000.0, "W2": 1000000.0, "campaign": 1200000.0}}
+wave W1 (W1_f): array 888059[] (2 x 8 cpus, 10gb, walltime 48:00:00); collector: 888060
+    depend = afterany:888059[]
+    Mail_Points = ae
+    Mail_Users = barry.brook@utas.edu.au
+    Submit_arguments = -N s1b_aac28a1f_c -W depend=afterany:888059[].kunanyi-oh
+live requests: 24 CPUs; 886933[] live subjobs: 0
+W2: only 5 subjobs fit; no W2 topup
+live requests now: 24 CPUs
+reserve	s1b	W2	s1b_1e7b3b85_a	11528.000	2026-11-30T12:20:16+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=30 cpus=8 wall=172800
+release	s1b_ac127d87_a	manual: 886930[] 886931 job_state F (qstat -x, 2026-12-02T14:45:00+1100); in-flight ledger (design 9d)
+release	s1b_1e7b3b85_a	manual: 886933[] 886934 job_state F (qstat -x, 2026-12-02T14:45:00+1100); in-flight ledger (design 9d)
+reserve	s1b	W1	s1b_aac28a1f_a	776.000	2026-12-02T14:47:21+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=2 cpus=8 wall=172800
+TOPUP_DONE 2026-12-02 14:47:52 AEDT
+W2_b ef7a3814d78790444fa419153545fff6aa14853f1f2bc6b86ecba1cf526a9930 4ba06660b8b66e56ec544015fefe901402f651fc5b766969e457fa981d308bfa
+W2_c 630e6224ac53d508ba1ea26667690b883b12ea77a5657fdcd2bf283848b9fdd3 bb7a76e23ebdd0c9e57f6b04903183f224b7e71ef497c4c1a8636e09ddb50cba
+W2_e 96c5f4ae1c70b5f3fad9d00e169a6a963da28153c827be1f6cbfdef4a2f77571 eacd88ecd9563c1ff67e70d2710358ad8a2325b8aa21b644e0849282aaa92ee9
+W1_e 6955ea40bc76b39d8f50a489a67963f5928682e84e52148852d549bd30b10c9c 56c93ac48be50e1b2c363fc72b1cabbd5c1344046d4b61677b8498da36aebe75
+topup rc=0 Wed Dec  2 14:50:51 AEDT 2026
+== 2026-12-02 14:48:11 AEDT topup f: waves W2 into run3 (p3_settings_r3.json)
+live requests: 24 CPUs; 886933[] live subjobs: 0
+== 14:48:16 W2 topup f: 5 x 8 x 48 h
+{"preflight": "passed", "settings_sha256": "fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd", "runtime": {"python": "3.11.7", "numpy": "1.26.4", "scipy": "1.11.4"}, "wave": "W2", "campaign": "s1b", "array_name": "s1b_565efa8a_a", "reservation_cpu_h": 1928.0, "recorded": true, "wave_reserved": 925088.0, "campaign_reserved": 925864.0, "ceilings": {"W1": 200000.0, "W2": 1000000.0, "campaign": 1200000.0}}
+wave W2 (W2_f): array 888064[] (5 x 8 cpus, 10gb, walltime 48:00:00); collector: 888065
+    depend = afterany:888064[]
+    Mail_Points = ae
+    Mail_Users = barry.brook@utas.edu.au
+    Submit_arguments = -N s1b_565efa8a_c -W depend=afterany:888064[].kunanyi-oh
+live requests now: 65 CPUs
+release	s1b_ac127d87_a	manual: 886930[] 886931 job_state F (qstat -x, 2026-12-02T14:45:00+1100); in-flight ledger (design 9d)
+release	s1b_1e7b3b85_a	manual: 886933[] 886934 job_state F (qstat -x, 2026-12-02T14:45:00+1100); in-flight ledger (design 9d)
+reserve	s1b	W1	s1b_aac28a1f_a	776.000	2026-12-02T14:47:21+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=2 cpus=8 wall=172800
+reserve	s1b	W2	s1b_565efa8a_a	1928.000	2026-12-02T14:50:35+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=5 cpus=8 wall=172800
+TOPUP_DONE 2026-12-02 14:50:45 AEDT
+## wsl copies
+96c5f4ae1c70b5f3fad9d00e169a6a963da28153c827be1f6cbfdef4a2f77571  W2_e.tar.gz
+eacd88ecd9563c1ff67e70d2710358ad8a2325b8aa21b644e0849282aaa92ee9  collect_W2_e.json
+56c93ac48be50e1b2c363fc72b1cabbd5c1344046d4b61677b8498da36aebe75  collect_W1_e.json
+## deep verification (W2_e)
+{"members": 6803, "unique": 6803, "libraries": 6801, "expected": 6801, "bad": [], "embedded_summary_identical": true, "status": {"COMPLETE": 6801, "CAPPED": 88, "FAILED": 0, "incomplete": 28}, "errors": [], "binding": {"settings_sha256": "fa772829", "metric_sha256": "2dc57d9f", "runner_sha256": "92674ee8"}}
+W2_b and W2_c are interim snapshots superseded by W2_e (each collection covers the shared run); their archives stay on kunanyi. collect_W2_e.json (3.0 MB) kept on deep.

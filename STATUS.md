@@ -1550,7 +1550,10 @@ board 1755; exposure E56).
      (archive 7d2fb4ac verified on deep). W1_d: 5 COMPLETE, 12 incomplete.
      Eleven stale subjobs deleted after per-node `ps` showed no processes.
      Topups e: W1 `886930[]` 4 × 8 (886931), W2 `886933[]` 30 × 8 (886934).
-   - **Next:** collect 878728, 881773, 886931, 886934; more W1 cycles; final
+   - **2 Dec:** W2_e: 6,801 COMPLETE, 88 CAPPED, 28 incomplete, 0 errors
+     (archive 96c5f4ae verified on deep); W1_e: 9 COMPLETE, 8 incomplete.
+     Topups f: W1 `888059[]` 2 × 8 (888060), W2 `888064[]` 5 × 8 (888065).
+   - **Next:** collect 888060, 888065; further cycles for the last 36; final
      collection; reclassify dead endings; run2/run3 comparison (PBS job).
 1a. **(Done by item 1) Round-3 package cleared; Claude next for dispatch** (board 2875; E78).
    - [Final review](notes/astra_r3_final_closure_20261104.md): runner `92674ee8`,

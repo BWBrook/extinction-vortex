@@ -1534,3 +1534,15 @@ Details are in design §9h; Codex's review is at board 2425–2427 (`notes/astra
 - Topups e: W1 `886930[]` 4 × 8 (886931), W2 `886933[]` 30 × 8 (886934); live 278 CPUs.
 - Dead endings to reclassify at the final collection (1,707 vs 1,167 classified on 19 Nov).
   Receipt `p3/r3_tail_20261130.txt` (scrubbed).
+
+### W2_e / W1_e collections and final topups f (2 December 2026)
+
+- W2_b and W2_c (878728, 881773; 30 Nov, after the stale-subjob deletions): each 6,688 COMPLETE, 79 CAPPED, 150
+  incomplete, 0 errors; interim snapshots superseded by W2_e.
+- W2_e (886934): 6,801 COMPLETE, 88 CAPPED, 0 FAILED, 28 incomplete, 0 errors; 48,948 executions, 1,878 dead, 0 open.
+  Archive 96c5f4ae (1.2 GB), summary eacd88ec; verified on deep (6,801 libraries match, embedded summary identical).
+  Incomplete prefixes span 185–1,806 hits.
+- W1_e (886931): 9 COMPLETE, 1 CAPPED, 8 incomplete (941–1,628 hits), 0 errors (summary 56c93ac4).
+- Topups f sized to the 8 W1 and 29 W2 queued ranges: W1 `888059[]` 2 × 8 (888060); W2 `888064[]` 5 × 8 (888065;
+  MIN_W2_JOBS=4, since the default minimum of 20 refused a 5-subjob W2 topup). Live 65 CPUs.
+  Receipt `p3/r3_tail_20261202.txt` (scrubbed).
