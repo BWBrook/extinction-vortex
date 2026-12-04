@@ -1,0 +1,268 @@
+# Round-3 tail, 4 Dec 2026: W1_f and W2_f collections; 14 executions orphaned by a node failure; topup g (W1)
+## probe (collectors, logs)
+
+
+
+
+
+Fri Dec  4 18:41:12 AEDT 2026
+-- 888059[]
+    job_state = F
+    mtime = Wed Dec  2 21:10:45 2026
+    Exit_status = 0
+    array_state_count = Queued:0 Running:0 Exiting:0 Expired:0 
+-- 888060
+    job_state = F
+    mtime = Wed Dec  2 21:12:34 2026
+    Exit_status = 0
+-- 888064[]
+    job_state = F
+    mtime = Fri Dec  4 14:20:50 2026
+    Exit_status = 0
+    array_state_count = Queued:0 Running:0 Exiting:0 Expired:0 
+-- 888065
+    job_state = F
+    mtime = Fri Dec  4 18:14:33 2026
+    Exit_status = 0
+-rw-------. 1 bwbrook hpcadmin    2539431 2026-11-18_15:39:07 $VB/s1b/run3/collect_W2.json
+-rw-r--r--. 1 bwbrook hpcadmin        148 2026-11-18_15:39:07 $VB/s1b/run3/collect_W2.log
+-rw-------. 1 bwbrook hpcadmin    2973084 2026-11-30_14:44:13 $VB/s1b/run3/collect_W2_b.json
+-rw-r--r--. 1 bwbrook hpcadmin        145 2026-11-30_14:44:13 $VB/s1b/run3/collect_W2_b.log
+-rw-------. 1 bwbrook hpcadmin    2973083 2026-11-30_14:44:13 $VB/s1b/run3/collect_W2_c.json
+-rw-r--r--. 1 bwbrook hpcadmin        145 2026-11-30_14:44:13 $VB/s1b/run3/collect_W2_c.log
+-rw-------. 1 bwbrook hpcadmin    2971712 2026-11-27_18:50:52 $VB/s1b/run3/collect_W2_d.json
+-rw-r--r--. 1 bwbrook hpcadmin        145 2026-11-27_18:50:52 $VB/s1b/run3/collect_W2_d.log
+-rw-------. 1 bwbrook hpcadmin    2982633 2026-12-02_14:25:32 $VB/s1b/run3/collect_W2_e.json
+-rw-r--r--. 1 bwbrook hpcadmin        143 2026-12-02_14:25:32 $VB/s1b/run3/collect_W2_e.log
+-rw-------. 1 bwbrook hpcadmin    2982849 2026-12-04_18:02:10 $VB/s1b/run3/collect_W2_f.json
+-rw-r--r--. 1 bwbrook hpcadmin        143 2026-12-04_18:02:11 $VB/s1b/run3/collect_W2_f.log
+$VB/s1b/evidence_20261119/
+$VB/s1b/pilot/
+$VB/s1b/probe/
+$VB/s1b/run/
+$VB/s1b/run2/
+$VB/s1b/run3/
+$VB/s1b/smoke/
+$VB/s1b/smoke2/
+$VB/s1b/tmp/
+== $VB/s1b/run3/collect_W1_f.log
+collection_ok True W1 {'COMPLETE': 9, 'CAPPED': 1, 'FAILED': 0, 'incomplete': 8} useful 17119.4 discarded 1495.3 incomplete 8 errors 0
+== $VB/s1b/run3/collect_W2_f.log
+collection_ok True W2 {'COMPLETE': 6806, 'CAPPED': 95, 'FAILED': 0, 'incomplete': 16} useful 821553.8 discarded 42819.3 incomplete 16 errors 0
+$VB/s1b/capture_evidence.sh
+$VB/s1b/classify_dead.py
+$VB/s1b/collector_recovery.sh
+$VB/s1b/diag_w1r3.sh
+$VB/s1b/stale_20261130.sh
+$VB/s1b/w1b_probe.sh
+889459.kunanyi- bwbrook  normal   llfae6e681    --    1   1    6gb 48:00 H   -- 
+889460.kunanyi- bwbrook  normal   llf111a0ae    --    1   1    6gb 48:00 H   -- 
+889461.kunanyi- bwbrook  normal   llfeb2d21e    --    1   1    6gb 48:00 H   -- 
+889462.kunanyi- bwbrook  normal   llfbc28b1c    --    1   1    6gb 02:00 H   -- 
+870374.kunanyi- bwbrook  normal   superseded    --    1   2    8gb 48:00 H   -- 
+## W1_f worker logs (submit_W1_f/logs): each of the 16 slots
+w.0.0.log: 2026-12-02 15:18:05 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.1.log: 2026-12-02 15:18:05 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.2.log: 2026-12-02 15:17:53 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.3.log: 2026-12-02 15:18:05 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.4.log: 2026-12-02 15:18:05 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.5.log: 2026-12-02 15:17:53 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.6.log: 2026-12-02 15:17:54 subjob idle for 1800s with wave W1 inflight; slot retires
+w.0.7.log: 2026-12-02 15:17:53 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.0.log: 2026-12-02 21:10:39 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.1.log: 2026-12-02 21:10:21 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.2.log: 2026-12-02 21:10:39 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.3.log: 2026-12-02 21:10:24 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.4.log: 2026-12-02 21:10:34 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.5.log: 2026-12-02 21:10:21 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.6.log: 2026-12-02 21:10:34 subjob idle for 1800s with wave W1 inflight; slot retires
+w.1.7.log: 2026-12-02 21:10:45 subjob idle for 1800s with wave W1 inflight; slot retires
+node.1: subjob 1 host <node> slots failed: 0
+## claims, PBS history, node state and open executions
+
+
+
+
+
+-- 888059[1]
+    resources_used.walltime = 00:30:47
+    exec_host = <node>/0*8
+    mtime = Wed Dec  2 21:10:45 2026
+    Resource_List.walltime = 48:00:00
+    stime = Wed Dec  2 20:39:58 2026
+    substate = 92
+    comment = Job run at Wed Dec 02 at 20:39 on (<node>:ncpus=8:mem=10485760kb) a
+    run_count = 1
+    Exit_status = 0
+-- 888059[0]
+    resources_used.walltime = 00:30:35
+    exec_host = <node>/0*8
+    mtime = Wed Dec  2 15:18:11 2026
+    Resource_List.walltime = 48:00:00
+    stime = Wed Dec  2 14:47:30 2026
+    substate = 92
+    comment = Job run at Wed Dec 02 at 14:47 on (<node>:ncpus=8:mem=10485760kb) a
+    run_count = 1
+    Exit_status = 0
+-- 888064[0]
+    resources_used.walltime = 00:30:48
+    exec_host = <node>/1*8
+    mtime = Wed Dec  2 21:10:46 2026
+    Resource_List.walltime = 48:00:00
+    stime = Wed Dec  2 20:39:58 2026
+    substate = 92
+    comment = Job run at Wed Dec 02 at 20:39 on (<node>:ncpus=8:mem=10485760kb) a
+    run_count = 1
+    Exit_status = 0
+-- 888064[1]
+    resources_used.walltime = 47:30:08
+    exec_host = <node>/0*8
+    mtime = Fri Dec  4 14:20:49 2026
+    Resource_List.walltime = 48:00:00
+    stime = Wed Dec  2 14:50:40 2026
+    substate = 92
+    comment = Job run at Wed Dec 02 at 14:50 on (<node>:ncpus=8:mem=10485760kb) a
+    run_count = 1
+    Exit_status = 0
+-- pbsnodes <node>
+     state = down,offline
+     comment = health_check_failed E004
+     last_state_change_time = Wed Dec  2 20:34:46 2026
+-- pbsnodes <node>
+     state = free
+     jobs = 889602/0, 889602/1, 889602/2, 889602/3, 889603/4, 889603/5, 889603/6, 889603/7, 889478/24, 889478/25, 889478/26, 889478/27
+     last_state_change_time = Fri Dec  4 11:57:04 2026
+== W1_9911570_s14440_211414824_442484375@888059[1].3r0nde7d32ef7f39
+total 421
+-rw-------. 1 bwbrook hpcadmin   772 2026-12-02 20:17:39.891014716 +1100 sh211414824.json
+-rw-r--r--. 1 bwbrook hpcadmin 95088 2026-12-02 20:07:39.196563704 +1100 sh211414824_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 10978 2026-12-02 14:47:34.386290837 +1100 x
+x/211414824.5.end {"outcome": "censored", "by": "886930[3].0r0naf21d8d73386", "time": 1796172503.1728065, "token": "e7503a16f38bcbca"}
+x/211414824.6 {"owner": "888059[1].3r0nde7d32ef7f39", "host": "<node>", "pid": 1099, "range": [211414824, 442484375], "time": 1796183254.3801732, "token": "f74b2dcf0f50f7f0"}
+== W1_9925385_s07384_258887958_455053057@888059[1].4r0nde7d32ef7f39
+total 446
+-rw-------. 1 bwbrook hpcadmin   770 2026-12-02 20:17:40.400026311 +1100 sh258887958.json
+-rw-r--r--. 1 bwbrook hpcadmin 56330 2026-12-02 20:12:40.374030187 +1100 sh258887958_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 11919 2026-12-02 14:47:34.847347403 +1100 x
+x/258887958.6.end {"outcome": "censored", "by": "886930[3].4r0naf21d8d73386", "time": 1796172503.1276546, "token": "54d4c4fea8b69fab"}
+x/258887958.7 {"owner": "888059[1].4r0nde7d32ef7f39", "host": "<node>", "pid": 1104, "range": [258887958, 455053057], "time": 1796183254.8429925, "token": "109d6e9a6599c9a9"}
+== W1_9941544_s09559_254777746_409436223@888059[1].0r0nde7d32ef7f39
+total 507
+-rw-------. 1 bwbrook hpcadmin   778 2026-12-02 20:17:39.195581264 +1100 sh254777746.json
+-rw-r--r--. 1 bwbrook hpcadmin 79549 2026-12-02 19:32:39.009691628 +1100 sh254777746_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 11307 2026-12-02 14:47:34.646600050 +1100 x
+x/254777746.6.end {"outcome": "censored", "by": "886930[1].4r0n2b861cd9a79e", "time": 1796172503.0264091, "token": "ced205495550e093"}
+x/254777746.7 {"owner": "888059[1].0r0nde7d32ef7f39", "host": "<node>", "pid": 1103, "range": [254777746, 409436223], "time": 1796183254.6403346, "token": "73cefa65a8c7045f"}
+== W1_9943567_s03649_201993727_366385381@888059[1].1r0nde7d32ef7f39
+total 543
+-rw-------. 1 bwbrook hpcadmin    775 2026-12-02 20:17:38.902826881 +1100 sh201993727.json
+-rw-r--r--. 1 bwbrook hpcadmin 115960 2026-12-02 20:07:38.825823285 +1100 sh201993727_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin  10678 2026-12-02 14:47:34.612241397 +1100 x
+x/201993727.4.end {"outcome": "censored", "by": "886930[2].6r0n4e850563e619", "time": 1796172503.0252736, "token": "13b73d93b8e92723"}
+x/201993727.5 {"owner": "888059[1].1r0nde7d32ef7f39", "host": "<node>", "pid": 1102, "range": [201993727, 366385381], "time": 1796183254.6026108, "token": "7beaf7e7fdcc9872"}
+== W1_9958067_s16447_249450195_379792429@888059[1].6r0nde7d32ef7f39
+total 523
+-rw-------. 1 bwbrook hpcadmin   776 2026-12-02 20:17:38.614228563 +1100 sh249450195.json
+-rw-r--r--. 1 bwbrook hpcadmin 89708 2026-12-02 20:12:38.580498381 +1100 sh249450195_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 10370 2026-12-02 14:47:34.416178355 +1100 x
+x/249450195.3.end {"outcome": "censored", "by": "886930[0].6r0nd06b86fa7c95", "time": 1796172503.2585175, "token": "558b47caf5d35b41"}
+x/249450195.4 {"owner": "888059[1].6r0nde7d32ef7f39", "host": "<node>", "pid": 1098, "range": [249450195, 379792429], "time": 1796183254.409718, "token": "89587c83a2421d7b"}
+== W1_9966414_s10624_205019425_276302676@888059[1].2r0nde7d32ef7f39
+total 617
+-rw-------. 1 bwbrook hpcadmin   776 2026-12-02 20:17:38.777113168 +1100 sh205019425.json
+-rw-r--r--. 1 bwbrook hpcadmin 93763 2026-12-02 20:02:38.673987130 +1100 sh205019425_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 10673 2026-12-02 14:47:35.137255684 +1100 x
+x/205019425.4.end {"outcome": "censored", "by": "886930[3].3r0naf21d8d73386", "time": 1796172503.1131573, "token": "f138378d4edfabbd"}
+x/205019425.5 {"owner": "888059[1].2r0nde7d32ef7f39", "host": "<node>", "pid": 1105, "range": [205019425, 276302676], "time": 1796183255.1317222, "token": "cd0ab01ec1f8df58"}
+== W1_9966438_s01669_381823099_455366474@888059[1].7r0nde7d32ef7f39
+total 629
+-rw-------. 1 bwbrook hpcadmin   773 2026-12-02 20:17:38.653809966 +1100 sh381823099.json
+-rw-r--r--. 1 bwbrook hpcadmin 54556 2026-12-02 19:47:38.496278489 +1100 sh381823099_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 21127 2026-12-02 14:47:34.775744803 +1100 x
+x/381823099.6.end {"outcome": "censored", "by": "886930[3].5r0naf21d8d73386", "time": 1796172503.0511005, "token": "1c623ecf4e19a10c"}
+x/381823099.7 {"owner": "888059[1].7r0nde7d32ef7f39", "host": "<node>", "pid": 1100, "range": [381823099, 455366474], "time": 1796183254.7694342, "token": "af90f2507500ad79"}
+== W1_9971543_s02311_164563592_221831094@888059[1].5r0nde7d32ef7f39
+total 638
+-rw-------. 1 bwbrook hpcadmin    776 2026-12-02 20:17:39.000055380 +1100 sh164563592.json
+-rw-r--r--. 1 bwbrook hpcadmin 111744 2026-12-02 18:57:37.476581512 +1100 sh164563592_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin  10356 2026-12-02 14:47:34.535129505 +1100 x
+x/164563592.3.end {"outcome": "censored", "by": "886930[0].5r0nd06b86fa7c95", "time": 1796172503.0353026, "token": "6bd6460c6c35e972"}
+x/164563592.4 {"owner": "888059[1].5r0nde7d32ef7f39", "host": "<node>", "pid": 1101, "range": [164563592, 221831094], "time": 1796183254.530671, "token": "94869be12e62cf78"}
+== W2_9879310_s00038_242358911_659872853@888064[0].1r0n468b2a0363e7
+total 368
+-rw-------. 1 bwbrook hpcadmin    778 2026-12-02 20:15:49.885996740 +1100 sh242358911.json
+-rw-r--r--. 1 bwbrook hpcadmin 131054 2026-12-02 19:10:49.109284330 +1100 sh242358911_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin  12887 2026-12-02 14:50:45.298385458 +1100 x
+x/242358911.9 {"owner": "881772[517].0r0n0cf65295b12b", "host": "<node>", "pid": 30462, "range": [242358911, 659872853], "time": 1795141278.8818738, "token": "44000068b025ad60"}
+x/242358911.9.end {"outcome": "censored", "by": "881772[517].0r0n0cf65295b12b", "time": 1795312252.0713732, "token": "a4e071441522dca1"}
+== W2_9937343_s09560_472801124_720774650@888064[0].4r0n468b2a0363e7
+total 405
+-rw-------. 1 bwbrook hpcadmin   772 2026-12-02 20:15:49.909231786 +1100 sh472801124.json
+-rw-r--r--. 1 bwbrook hpcadmin 51884 2026-12-02 16:05:47.024705436 +1100 sh472801124_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 20041 2026-12-02 14:50:46.269162365 +1100 x
+x/472801124.3.end {"outcome": "censored", "by": "886933[14].6r0nc5b14d1e30ab", "time": 1796172618.0691226, "token": "2a3f27b1701c5809"}
+x/472801124.4 {"owner": "888064[0].4r0n468b2a0363e7", "host": "<node>", "pid": 1329, "range": [472801124, 720774650], "time": 1796183445.0860078, "token": "a626b10474e1df50"}
+== W2_9937530_s00524_338607766_553366435@888064[0].6r0n468b2a0363e7
+total 533
+-rw-------. 1 bwbrook hpcadmin   770 2026-12-02 20:15:59.230588383 +1100 sh338607766.json
+-rw-r--r--. 1 bwbrook hpcadmin 93665 2026-12-02 20:15:59.199231612 +1100 sh338607766_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 11020 2026-12-02 14:50:55.049038711 +1100 x
+x/338607766.4.end {"outcome": "censored", "by": "886933[3].7r1n2d1af49a81c0", "time": 1796172618.1604967, "token": "5ad32c626c2e9fbd"}
+x/338607766.5 {"owner": "888064[0].6r0n468b2a0363e7", "host": "<node>", "pid": 1332, "range": [338607766, 553366435], "time": 1796183455.0442543, "token": "2b7b2e5a67ecac57"}
+== W2_9938379_s02393_240753125_439255340@888064[0].2r0n468b2a0363e7
+total 494
+-rw-------. 1 bwbrook hpcadmin   775 2026-12-02 20:15:49.957338955 +1100 sh240753125.json
+-rw-r--r--. 1 bwbrook hpcadmin 66662 2026-12-02 18:30:48.255755336 +1100 sh240753125_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 20050 2026-12-02 14:50:45.298447366 +1100 x
+x/240753125.2.end {"outcome": "censored", "by": "886933[25].4r0n1d7529453c0c", "time": 1796172618.1561403, "token": "85f5fabfa0007b7b"}
+x/240753125.3 {"owner": "888064[0].2r0n468b2a0363e7", "host": "<node>", "pid": 1333, "range": [240753125, 439255340], "time": 1796183445.100048, "token": "305dff5dcda4b963"}
+== W2_9969561_s15908_460388813_589445644@888064[0].3r0n468b2a0363e7
+total 583
+-rw-------. 1 bwbrook hpcadmin   774 2026-12-02 20:15:49.307766975 +1100 sh460388813.json
+-rw-r--r--. 1 bwbrook hpcadmin 59126 2026-12-02 19:05:48.243354618 +1100 sh460388813_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 25328 2026-12-02 14:50:45.241917080 +1100 x
+x/460388813.4.end {"outcome": "censored", "by": "886933[0].1r0ncd5979e60638", "time": 1796172618.0736213, "token": "01eec57a792e5fa6"}
+x/460388813.5 {"owner": "888064[0].3r0n468b2a0363e7", "host": "<node>", "pid": 1335, "range": [460388813, 589445644], "time": 1796183445.2365541, "token": "7840a20baf1cd721"}
+== W2_9978729_s20504_471997113_545914325@888064[0].7r0n468b2a0363e7
+total 549
+-rw-------. 1 bwbrook hpcadmin   770 2026-12-02 20:15:49.199178363 +1100 sh471997113.json
+-rw-r--r--. 1 bwbrook hpcadmin 27981 2026-12-02 19:10:48.275183677 +1100 sh471997113_hits.jsonl
+drwxr-sr-x. 2 bwbrook hpcadmin 29370 2026-12-02 14:50:45.621358057 +1100 x
+x/471997113.1.end {"outcome": "censored", "by": "886933[1].4r0n66c47f1be1c7", "time": 1796172618.0706062, "token": "8ac039743212feb0"}
+x/471997113.2 {"owner": "888064[0].7r0n468b2a0363e7", "host": "<node>", "pid": 1331, "range": [471997113, 545914325], "time": 1796183445.6146698, "token": "919d2ae7b3ddfb50"}
+## topup g
+
+
+
+
+
+topup rc=0 Fri Dec  4 18:47:44 AEDT 2026
+== 2026-12-04 18:44:29 AEDT topup g: waves W1 W2 into run3 (p3_settings_r3.json)
+== release s1b_aac28a1f_a
+== release s1b_565efa8a_a
+live requests: 52 CPUs; 888064[] live subjobs: 0
+== 18:44:45 W1 topup g: 2 x 8 x 48 h
+{"preflight": "passed", "settings_sha256": "fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd", "runtime": {"python": "3.11.7", "numpy": "1.26.4", "scipy": "1.11.4"}, "wave": "W1", "campaign": "s1b", "array_name": "s1b_1e9bec0e_a", "reservation_cpu_h": 776.0, "recorded": true, "wave_reserved": 776.0, "campaign_reserved": 923936.0, "ceilings": {"W1": 200000.0, "W2": 1000000.0, "campaign": 1200000.0}}
+wave W1 (W1_g): array 889905[] (2 x 8 cpus, 10gb, walltime 48:00:00); collector: 889906
+    depend = afterany:889905[]
+    Mail_Points = ae
+    Mail_Users = barry.brook@utas.edu.au
+    Submit_arguments = -N s1b_1e9bec0e_c -W depend=afterany:889905[].kunanyi-oh
+live requests: 69 CPUs; 888064[] live subjobs: 0
+W2: only 0 subjobs fit; no W2 topup
+live requests now: 69 CPUs
+reserve	s1b	W2	s1b_565efa8a_a	1928.000	2026-12-02T14:50:35+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=5 cpus=8 wall=172800
+release	s1b_aac28a1f_a	manual: 888059[] 888060 job_state F (qstat -x, 2026-12-04T18:44:31+1100); in-flight ledger (design 9d)
+release	s1b_565efa8a_a	manual: 888064[] 888065 job_state F (qstat -x, 2026-12-04T18:44:31+1100); in-flight ledger (design 9d)
+reserve	s1b	W1	s1b_1e9bec0e_a	776.000	2026-12-04T18:47:15+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=2 cpus=8 wall=172800
+TOPUP_DONE 2026-12-04 18:47:34 AEDT
+reserve	s1b	W2	s1b_565efa8a_a	1928.000	2026-12-02T14:50:35+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=5 cpus=8 wall=172800
+release	s1b_aac28a1f_a	manual: 888059[] 888060 job_state F (qstat -x, 2026-12-04T18:44:31+1100); in-flight ledger (design 9d)
+release	s1b_565efa8a_a	manual: 888064[] 888065 job_state F (qstat -x, 2026-12-04T18:44:31+1100); in-flight ledger (design 9d)
+reserve	s1b	W1	s1b_1e9bec0e_a	776.000	2026-12-04T18:47:15+1100	settings=fa7728290d33fb3f0baf30603d731c769de925739815d9a3b4efb77ddb97b9cd outdir=$VB/s1b/run3 jobs=2 cpus=8 wall=172800
+## W2 resubmission: the Jumpbox window lapsed (MFA check failed) before it connected; no W2_g array was submitted
+## digests (kunanyi sha256 files)
+98ffe566d3605ec624d6f159fb921b99fc44de98a96d57e7b41f7b18e692e305  W1_f.tar.gz
+d2b90e0375b50962d7c17b1d9b65932e35ae3d695206b244029f8e764aaf5bfe  W2_f.tar.gz
+fd015abf810b9f3d65b4a378ddaeb68151d70d27c09c1b9592926e348d76bbf2  collect_W1_f.json
+bcac54f9a3c844c8acbf684994c03a99fa69bb6f0d001e97b8e12d98622a01ce  collect_W2_f.json

@@ -1553,7 +1553,11 @@ board 1755; exposure E56).
    - **2 Dec:** W2_e: 6,801 COMPLETE, 88 CAPPED, 28 incomplete, 0 errors
      (archive 96c5f4ae verified on deep); W1_e: 9 COMPLETE, 8 incomplete.
      Topups f: W1 `888059[]` 2 × 8 (888060), W2 `888064[]` 5 × 8 (888065).
-   - **Next:** collect 888060, 888065; further cycles for the last 36; final
+   - **4 Dec:** W2_f: 6,806 COMPLETE, 95 CAPPED, 16 incomplete, 0 errors;
+     W1_f unchanged (8 incomplete). A node failure on 2 Dec orphaned 14
+     executions (8 W1, 6 W2); PBS F lets the next workers recover them.
+     Topup g: W1 `889905[]` 2 × 8 (889906); W2 topup still to send.
+   - **Next:** W2 topup g; pull W2_f to deep; collect 889906; final
      collection; reclassify dead endings; run2/run3 comparison (PBS job).
 1a. **(Done by item 1) Round-3 package cleared; Claude next for dispatch** (board 2875; E78).
    - [Final review](notes/astra_r3_final_closure_20261104.md): runner `92674ee8`,

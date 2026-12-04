@@ -1546,3 +1546,21 @@ Details are in design §9h; Codex's review is at board 2425–2427 (`notes/astra
 - Topups f sized to the 8 W1 and 29 W2 queued ranges: W1 `888059[]` 2 × 8 (888060); W2 `888064[]` 5 × 8 (888065;
   MIN_W2_JOBS=4, since the default minimum of 20 refused a 5-subjob W2 topup). Live 65 CPUs.
   Receipt `p3/r3_tail_20261202.txt` (scrubbed).
+
+### W1_f / W2_f collections; a node failure orphaned 14 executions; topup g (4 December 2026)
+
+- W2_f (888065): 6,806 COMPLETE, 95 CAPPED, 0 FAILED, 16 incomplete (406–1,666 hits), 0 errors; 48,977 executions,
+  1,878 dead, 6 open; queue 10 hints, 14 claims (W1 8, W2 6). Archive digest on kunanyi; not yet pulled to deep.
+- W1_f (888060): unchanged at 9 COMPLETE, 1 CAPPED, 8 incomplete (941–1,628 hits), 8 open executions.
+- Cause: subjobs 888059[1] and 888064[0] first ran on one node from 14:47/14:50 on 2 Dec; their 16 workers claimed the
+  8 W1 and 6 of the W2 ranges and wrote shards until 20:17. The node failed its health check (down, offline since
+  20:34 on 2 Dec, still down on 4 Dec). PBS ran both subjobs again on another node at 20:39 (history keeps only that run;
+  the first is recorded by the execution records' host, pid and time); those runs found no W1 hints, and the claims' owners were their own job (PBS evidence excluded for the worker's own job),
+  so all slots retired after 30 min idle. No certificate exists for the original workers, and their executions stay
+  open with no `.end`.
+- Death of the original workers: the node is down; no shard write since 20:17 on 2 Dec; their 48 h deadline (14:47 on
+  4 Dec) passed without the censored `.end` a live worker writes. Both PBS jobs are F, so the next worker's
+  queue-drain recovery (`recover_stale(pbs=True)`) ends these 14 executions dead and replans; no manual action.
+- Topup g: W1 `889905[]` 2 × 8 (collector 889906). The W2 topup was refused at CAP_CPUS=75 (live 52 CPUs from other
+  jobs) and the Jumpbox window lapsed before the resubmission; W2 still has 16 incomplete settings.
+  Receipt `p3/r3_tail_20261204.txt` (scrubbed); `p3/w1_r3_collect_W1_f.json`.
