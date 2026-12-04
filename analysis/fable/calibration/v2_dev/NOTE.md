@@ -1550,7 +1550,7 @@ Details are in design §9h; Codex's review is at board 2425–2427 (`notes/astra
 ### W1_f / W2_f collections; a node failure orphaned 14 executions; topup g (4 December 2026)
 
 - W2_f (888065): 6,806 COMPLETE, 95 CAPPED, 0 FAILED, 16 incomplete (406–1,666 hits), 0 errors; 48,977 executions,
-  1,878 dead, 6 open; queue 10 hints, 14 claims (W1 8, W2 6). Archive digest on kunanyi; not yet pulled to deep.
+  1,878 dead, 6 open; queue 10 hints, 14 claims (W1 8, W2 6). Archive verified on deep (below).
 - W1_f (888060): unchanged at 9 COMPLETE, 1 CAPPED, 8 incomplete (941–1,628 hits), 8 open executions.
 - Cause: subjobs 888059[1] and 888064[0] first ran on one node from 14:47/14:50 on 2 Dec; their 16 workers claimed the
   8 W1 and 6 of the W2 ranges and wrote shards until 20:17. The node failed its health check (down, offline since
@@ -1561,6 +1561,10 @@ Details are in design §9h; Codex's review is at board 2425–2427 (`notes/astra
 - Death of the original workers: the node is down; no shard write since 20:17 on 2 Dec; their 48 h deadline (14:47 on
   4 Dec) passed without the censored `.end` a live worker writes. Both PBS jobs are F, so the next worker's
   queue-drain recovery (`recover_stale(pbs=True)`) ends these 14 executions dead and replans; no manual action.
-- Topup g: W1 `889905[]` 2 × 8 (collector 889906). The W2 topup was refused at CAP_CPUS=75 (live 52 CPUs from other
-  jobs) and the Jumpbox window lapsed before the resubmission; W2 still has 16 incomplete settings.
+- Topup g: W1 `889905[]` 2 × 8 (collector 889906); W2 `889912[]` 6 × 8 (collector 889913; CAP_CPUS=118, since
+  other jobs held 52–66 live CPUs and a first attempt at CAP_CPUS=75 fitted no W2 subjob). Within minutes the new
+  workers held all 14 orphaned ranges, confirming the queue-drain recovery, and planning had fanned s02311 and s15908
+  into further ranges.
+- W2_f archive d2b90e03 (1.2 GB), summary bcac54f9: verified on deep (6,806 libraries match with 2,000 lines each,
+  embedded summary identical, 0 errors, binding 92674ee8).
   Receipt `p3/r3_tail_20261204.txt` (scrubbed); `p3/w1_r3_collect_W1_f.json`.
