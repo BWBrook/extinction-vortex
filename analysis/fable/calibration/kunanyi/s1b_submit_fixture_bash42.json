@@ -1,7 +1,7 @@
 {
  "scope": "Stub-scheduler fixtures for s1b_submit.sh (no PBS, no simulation), reusing the s1a_submit_fixture stubs. FIX_BASH selects\nthe shell; writes s1b_submit_fixture[_FIX_TAG].json beside itself. Keys: a (the wave's job array) and c (the collector).",
  "bash_version": "4.2.46(2)-release",
- "submit_sha256": "ab504d00b583d09e64503cd1d1abe572b62986148ce5a5cfa54a922ca4b8f65c",
+ "submit_sha256": "ec64068c4348d6423365c33418c3de35ea5f42b963803cb1263daf2dcb0663a9",
  "checks": {
   "normal_then_duplicate_then_resume": true,
   "array_rejected_held_until_operator_rejects": true,
@@ -19,6 +19,7 @@
   "capacity_rechecked_before_request": true,
   "accepted_array_unlisted_refuses_topup": true,
   "large_listing_lists_accepted_jobs": true,
+  "queue_override_on_array_only": true,
   "rejected_array_rechecked_on_resume": true
  },
  "all_ok": true,
@@ -64,7 +65,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_44713a99_a"
+    "s1b_8b59f32f_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -72,6 +73,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -87,7 +92,7 @@
       "seed"
      ],
      "stderr": [
-      "s1b_submit: qsub for s1b_34311bba_a failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
+      "s1b_submit: qsub for s1b_65465561_a failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
      ]
     },
     {
@@ -98,7 +103,7 @@
       "preflight"
      ],
      "stderr": [
-      "s1b_submit: unresolved earlier request for s1b_34311bba_a and PBS has no record of it (history may have expired); verify with tracejob or the accounting logs, append 'accepted a s1b_34311bba_a ID manual: <evidence>' or 'rejected a s1b_34311bba_a manual: <evidence>' to <tmp>/vbase/s1b/run/submit_W1/submit_journal.tsv, then resume"
+      "s1b_submit: unresolved earlier request for s1b_65465561_a and PBS has no record of it (history may have expired); verify with tracejob or the accounting logs, append 'accepted a s1b_65465561_a ID manual: <evidence>' or 'rejected a s1b_65465561_a manual: <evidence>' to <tmp>/vbase/s1b/run/submit_W1/submit_journal.tsv, then resume"
      ]
     },
     {
@@ -121,7 +126,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_34311bba_a"
+    "s1b_65465561_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -129,6 +134,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -156,7 +165,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_883ba778_a"
+    "s1b_49b44296_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -164,6 +173,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -179,7 +192,7 @@
       "seed"
      ],
      "stderr": [
-      "s1b_submit: qsub for s1b_27afb47d_a failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
+      "s1b_submit: qsub for s1b_be0c1408_a failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
      ]
     },
     {
@@ -190,7 +203,7 @@
       "preflight"
      ],
      "stderr": [
-      "s1b_submit: unresolved earlier request for s1b_27afb47d_a and PBS has no record of it (history may have expired); verify with tracejob or the accounting logs, append 'accepted a s1b_27afb47d_a ID manual: <evidence>' or 'rejected a s1b_27afb47d_a manual: <evidence>' to <tmp>/vbase/s1b/run/submit_W1/submit_journal.tsv, then resume"
+      "s1b_submit: unresolved earlier request for s1b_be0c1408_a and PBS has no record of it (history may have expired); verify with tracejob or the accounting logs, append 'accepted a s1b_be0c1408_a ID manual: <evidence>' or 'rejected a s1b_be0c1408_a manual: <evidence>' to <tmp>/vbase/s1b/run/submit_W1/submit_journal.tsv, then resume"
      ]
     },
     {
@@ -213,12 +226,16 @@
     "W1"
    ],
    "array_names": [
-    "s1b_27afb47d_a"
+    "s1b_be0c1408_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -257,7 +274,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_2e6ba82f_a"
+    "s1b_5a281214_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -265,6 +282,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -280,7 +301,7 @@
       "seed"
      ],
      "stderr": [
-      "s1b_submit: qsub for s1b_bd931186_c failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
+      "s1b_submit: qsub for s1b_e09d15e2_c failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
      ]
     },
     {
@@ -303,12 +324,16 @@
     "W1"
    ],
    "array_names": [
-    "s1b_bd931186_a"
+    "s1b_e09d15e2_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -335,6 +360,7 @@
    "topup_logs": false,
    "collector_depends_on": [],
    "array_ids": [],
+   "queues": [],
    "allocated_cpu_hours_bound": 0.0,
    "lock_released": true
   },
@@ -358,6 +384,7 @@
    "topup_logs": false,
    "collector_depends_on": [],
    "array_ids": [],
+   "queues": [],
    "allocated_cpu_hours_bound": 0.0,
    "lock_released": false
   },
@@ -381,6 +408,7 @@
    "topup_logs": true,
    "collector_depends_on": [],
    "array_ids": [],
+   "queues": [],
    "allocated_cpu_hours_bound": 0.0,
    "lock_released": true
   },
@@ -437,8 +465,8 @@
     "W1_b"
    ],
    "array_names": [
-    "s1b_5731a13f_a",
-    "s1b_f2c25b0f_a"
+    "s1b_e2ab2eee_a",
+    "s1b_bd0b23e2_a"
    ],
    "topup_logs": true,
    "collector_depends_on": [
@@ -447,6 +475,12 @@
    "array_ids": [
     "900000.fixture",
     "900002.fixture"
+   ],
+   "queues": [
+    null,
+    null,
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 399376.0,
    "lock_released": true
@@ -501,7 +535,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_c4f69849_a"
+    "s1b_7c2dd239_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -509,6 +543,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -545,7 +583,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_29ffa8ce_a"
+    "s1b_20ec36d3_a"
    ],
    "topup_logs": true,
    "collector_depends_on": [
@@ -553,6 +591,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -589,7 +631,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_3f1cb1cf_a"
+    "s1b_38106c40_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -597,6 +639,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -636,7 +682,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_76b84cdd_a"
+    "s1b_d693a945_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -644,6 +690,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -692,8 +742,8 @@
     "W1_b"
    ],
    "array_names": [
-    "s1b_4b4ce55d_a",
-    "s1b_1b025722_a"
+    "s1b_17665a49_a",
+    "s1b_fb572620_a"
    ],
    "topup_logs": true,
    "collector_depends_on": [
@@ -702,6 +752,12 @@
    "array_ids": [
     "900000.fixture",
     "900002.fixture"
+   ],
+   "queues": [
+    null,
+    null,
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 399376.0,
    "lock_released": true
@@ -729,7 +785,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_72b902a8_a"
+    "s1b_989a95b2_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -737,6 +793,49 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
+   ],
+   "allocated_cpu_hours_bound": 199688.0,
+   "lock_released": true
+  },
+  "queue_override_on_array_only": {
+   "runs": [
+    {
+     "mode": "new",
+     "rc": 0,
+     "qsub_calls": 2,
+     "runner_calls": [
+      "preflight",
+      "seed"
+     ],
+     "stderr": []
+    }
+   ],
+   "arrays_created": 1,
+   "array_ranges": [
+    "0-519"
+   ],
+   "collectors_created": 1,
+   "tags": [
+    "W1",
+    "W1"
+   ],
+   "array_names": [
+    "s1b_8161da0c_a"
+   ],
+   "topup_logs": false,
+   "collector_depends_on": [
+    "900000.fixture"
+   ],
+   "array_ids": [
+    "900000.fixture"
+   ],
+   "queues": [
+    "w300ncpu280mr10",
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true
@@ -752,7 +851,7 @@
       "seed"
      ],
      "stderr": [
-      "s1b_submit: qsub for s1b_3472d1e4_a failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
+      "s1b_submit: qsub for s1b_a0849a28_a failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
      ]
     },
     {
@@ -784,7 +883,7 @@
     "W1"
    ],
    "array_names": [
-    "s1b_3472d1e4_a"
+    "s1b_a0849a28_a"
    ],
    "topup_logs": false,
    "collector_depends_on": [
@@ -792,6 +891,10 @@
    ],
    "array_ids": [
     "900000.fixture"
+   ],
+   "queues": [
+    null,
+    null
    ],
    "allocated_cpu_hours_bound": 199688.0,
    "lock_released": true

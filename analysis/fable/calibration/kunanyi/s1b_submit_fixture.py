@@ -106,6 +106,7 @@ def scenario(steps):
         return {"runs": runs, "arrays_created": len(arrays), "array_ranges": jflag, "collectors_created": len(coll), "tags": tags,
                 "array_names": [a["name"] for a in arrays], "topup_logs": (R.parent / "submit_W1_b" / "logs").is_dir(),
                 "collector_depends_on": deps, "array_ids": [j["id"] for j in arrays],
+                "queues": [j["args"][j["args"].index("-q") + 1] if "-q" in j["args"] else None for j in arrays + coll],
                 "allocated_cpu_hours_bound": len(arrays) * NJOBS * CPUS * WALL_H + len(coll) * 8 + PRIOR,
                 "lock_released": not (R / ".submit.lock").exists() and not (vb / "s1b/.ledger.lock").exists()}
 
@@ -144,6 +145,7 @@ R = {
     "accepted_array_unlisted_refuses_topup": scenario([{}, {"env": {"FIX_HIDE": "900000.fixture"}, "mode": "topup b"},
                                                        {"finish": [0, 1], "env": {"FIX_HIDE": "900000.fixture"}, "mode": "topup b"}]),
     "large_listing_lists_accepted_jobs": scenario([{"env": {"FIX_PAD": "3000"}}]),
+    "queue_override_on_array_only": scenario([{"env": {"S1B_QUEUE": "w300ncpu280mr10"}}]),
     "rejected_array_rechecked_on_resume": scenario([fail(1, "reject"), {"operator": ["rejected a {name_a} manual: tracejob shows no job"],
                                                     "load": 2900, "mode": "resume"}, {"load": 0, "mode": "resume"}]),
 }
@@ -179,6 +181,9 @@ checks = {
         and [x["qsub_calls"] for x in r["runs"]] == [2, 0, 2] and r["runs"][1]["runner_calls"] == []
         and "not yet in the live listing: 900000.fixture" in r["runs"][1]["stderr"][0])(R["accepted_array_unlisted_refuses_topup"]),
     "large_listing_lists_accepted_jobs": ok(R["large_listing_lists_accepted_jobs"], [True], [2], 1, 1),
+    "queue_override_on_array_only": ok(R["queue_override_on_array_only"], [True], [2], 1, 1)
+        and R["queue_override_on_array_only"]["queues"] == ["w300ncpu280mr10", None]
+        and R["normal_then_duplicate_then_resume"]["queues"] == [None, None],
     "rejected_array_rechecked_on_resume": (lambda r: [x["rc"] == 0 for x in r["runs"]] == [False, False, True]
         and [x["qsub_calls"] for x in r["runs"]] == [1, 0, 2] and "capacity: 2900 live" in r["runs"][1]["stderr"][0])(
         R["rejected_array_rechecked_on_resume"]),

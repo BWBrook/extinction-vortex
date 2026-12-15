@@ -27,6 +27,7 @@
 set -euo pipefail
 VBASE=$1; SETTINGS=$2; OUTDIR=$3; WAVE=$4; NJOBS=$5; JOBCPUS=$6; WALL=$7; MODE=${8:-new}; LABEL=${9:-}
 PBS=${PBS_BIN:-/opt/pbs/bin}; ME=${PBS_USER:-$(id -un)}; CAP=${CAP_CPUS:-7000}
+QUEUE=${S1B_QUEUE:-}   # optional queue for the array (overrides the node script's "#PBS -q normal", e.g. for walltime > 48 h)
 source "$(dirname "${BASH_SOURCE[0]}")/s1b_capacity.sh"
 IFS=: read -r h m s <<< "$WALL"; WALL_SECS=$(( 10#$h * 3600 + 10#$m * 60 + 10#$s ))
 MEM="$(( JOBCPUS + 2 ))gb"
@@ -55,7 +56,7 @@ if [ "$MODE" = topup ]; then     # a topup joins the run its wave was seeded int
   esac
 fi
 RID=$(printf '%s %s %s %s %s' "$SHA" "$R" "$NJOBS" "$JOBCPUS" "$WALL" | sha256sum | cut -c1-8)   # a new shape is a new name
-ID="settings=$SETTINGS sha256=$SHA outdir=$RUN wave=$WAVE tag=$TAG jobs=$NJOBS cpus=$JOBCPUS walltime=$WALL"
+ID="settings=$SETTINGS sha256=$SHA outdir=$RUN wave=$WAVE tag=$TAG jobs=$NJOBS cpus=$JOBCPUS walltime=$WALL${QUEUE:+ queue=$QUEUE}"
 if [ -e "$J" ]; then             # a journal fixes the identity; before any request, a refused attempt leaves nothing bound
   if [ ! -f "$R/run.json" ] || [ "$(cat "$R/run.json")" != "$ID" ]; then die "run identity differs from $R/run.json"; fi
 else
@@ -111,7 +112,7 @@ submit() {   # KEY NAME qsub-args... -> $got
   note "uncertain $key $name"; die "qsub for $name failed and PBS does not show exactly one such job; resolve it as the journal header describes, then resume"
 }
 terminal() { [ -e "$J" ] && awk -v k="$1" -v id="$2" '$1 == "terminal" && $2 == k && $3 == id {f = 1} END {exit !f}' "$J"; }
-submit a "s1b_${RID}_a" -J 0-$(( NJOBS - 1 )) -l select=1:ncpus="$JOBCPUS":mem="$MEM" -l walltime="$WALL" \
+submit a "s1b_${RID}_a" ${QUEUE:+-q "$QUEUE"} -J 0-$(( NJOBS - 1 )) -l select=1:ncpus="$JOBCPUS":mem="$MEM" -l walltime="$WALL" \
   -o "$R/logs/node.^array_index^.out" -e "$R/logs/node.^array_index^.err" \
   -v VBASE="$VBASE",SETTINGS="$SETTINGS",OUTDIR="$OUTDIR",WAVE="$WAVE",TAG="$TAG",JOBCPUS="$JOBCPUS",WALL_SECS="$WALL_SECS" \
   "$K/s1b_node.pbs"
