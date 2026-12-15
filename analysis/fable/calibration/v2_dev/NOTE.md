@@ -1568,3 +1568,25 @@ Details are in design §9h; Codex's review is at board 2425–2427 (`notes/astra
 - W2_f archive d2b90e03 (1.2 GB), summary bcac54f9: verified on deep (6,806 libraries match with 2,000 lines each,
   embedded summary identical, 0 errors, binding 92674ee8).
   Receipt `p3/r3_tail_20261204.txt` (scrubbed); `p3/w1_r3_collect_W1_f.json`.
+
+### Top-up g results, the December maintenance, and long-walltime top-up i (15 December 2026)
+
+- Top-up g ran its full 48 h before kunanyi's 7–14 Dec maintenance: W1_g (889906, 6 Dec 18:19) unchanged at 9 COMPLETE,
+  1 CAPPED, 8 incomplete; W2_g (889913, 6 Dec 21:25) 6,809 COMPLETE, 95 CAPPED, 13 incomplete, 0 errors. Archive
+  714e9fe2 (summary 1c9b38c5) verified on deep: 6,809 libraries match, embedded summary identical. The 14 ranges
+  orphaned by the 2 Dec node failure were retaken by the g workers at once (dead endings by queue-drain recovery).
+- After the maintenance: kunanyi's host key changed (Barry verified the new fingerprint in the portal shell before it
+  was accepted). `/u` came back as NFS 4.1 with exclusive `link` and `O_EXCL` create (EEXIST on the second attempt);
+  the W1_g and W2_g archives match their pre-maintenance digests; 6,935 setting directories.
+- The tail is serial: each of the 21 incomplete settings waits on one long range, checkpointed and censored at each
+  job's deadline and resumed by the next. Progress is about 11–13 million batches per 48 h execution. From the
+  checkpoints (CPU time per batch so far × batches left), the ranges need 46–614 h (W1) and 52–789 h (W2).
+- `s1b_submit.sh` (ec64068c, commit a2c963c) gained `S1B_QUEUE`, which adds `-q` to the array qsub only, because the
+  node script hard-codes `#PBS -q normal` (48 h). Fixtures 18/18 under bash 5.3.9 and 4.2.46; independent Codex review
+  found nothing blocking in the patch. The runner is unchanged (92674ee8).
+- Top-up h (14:30) was refused by qsub: a one-subjob array (`-J 0-0`) is illegal. Nothing was created; the journal
+  records it rejected (qselect empty) and its reservation is released.
+- Top-up i, 600 h walltime in `w600ncpu140mr5`: W1 `891824[]` 2 × 4 (collector 891825), W2 `891826[]` 2 × 8 (collector
+  891827); all four subjobs started at once. At the current rates three ranges (W1 s14440; W2 s00050, s00038) will
+  still be censored at 600 h and need one more cycle; most finish well before.
+  Receipt `p3/r3_tail_20261215.txt` (scrubbed); `p3/w1_r3_collect_W1_g.json`.

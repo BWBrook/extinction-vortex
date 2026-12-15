@@ -1559,7 +1559,13 @@ board 1755; exposure E56).
      Topup g: W1 `889905[]` 2 × 8 (889906), W2 `889912[]` 6 × 8 (889913);
      the new workers retook all 14 orphaned ranges. W2_f archive d2b90e03
      verified on deep.
-   - **Next:** collect 889906, 889913; further cycles if needed; final
+   - **15 Dec:** g ran before the 7–14 Dec maintenance: W2_g 6,809 COMPLETE,
+     95 CAPPED, 13 incomplete (archive 714e9fe2 verified on deep); W1_g 8
+     incomplete. `/u` and archives checked intact. The 21 remaining ranges
+     are serial (46–789 h each), so top-up i runs 600 h in `w600ncpu140mr5`
+     (new `S1B_QUEUE`, a2c963c): W1 `891824[]` 2 × 4 (891825), W2 `891826[]`
+     2 × 8 (891827). Three ranges will need one more cycle.
+   - **Next:** collect 891825, 891827 (up to 25 days); further cycles if needed; final
      collection; reclassify dead endings; run2/run3 comparison (PBS job).
 1a. **(Done by item 1) Round-3 package cleared; Claude next for dispatch** (board 2875; E78).
    - [Final review](notes/astra_r3_final_closure_20261104.md): runner `92674ee8`,
